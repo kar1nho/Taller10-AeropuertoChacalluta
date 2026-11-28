@@ -1,0 +1,102 @@
+{
+  "contexto": "Aeropuerto Chacalluta: preparación de un vuelo",
+  "seccion": "B",
+  "variante": "B3",
+  "clave": "clave-aeropuerto-b",
+  "campos": {
+    "op": "id_operacion",
+    "recursos": "puestos",
+    "solicitante": "aerolinea"
+  },
+  "puertos": {
+    "gateway": 4000,
+    "gateway2": 4010,
+    "balanceador": 4050,
+    "orquestador": 4001
+  },
+  "servicios": [
+    {
+      "id": "puerta",
+      "puerto": 4101,
+      "base": "/puertas",
+      "ops": {
+        "reservar": "/bloquear",
+        "liberar": "/desbloquear",
+        "emitir": "/confirmar",
+        "notificar": "/notificar"
+      },
+      "bd": "kv",
+      "capacidad": 4,
+      "recurso": "puerta de embarque"
+    },
+    {
+      "id": "meson",
+      "puerto": 4102,
+      "base": "/mesones",
+      "ops": {
+        "reservar": "/bloquear",
+        "liberar": "/desbloquear",
+        "emitir": "/confirmar",
+        "notificar": "/notificar"
+      },
+      "bd": "sql",
+      "capacidad": 3,
+      "recurso": "mesón de check-in"
+    },
+    {
+      "id": "bus",
+      "puerto": 4103,
+      "base": "/buses",
+      "ops": {
+        "reservar": "/bloquear",
+        "liberar": "/desbloquear",
+        "emitir": "/confirmar",
+        "notificar": "/notificar"
+      },
+      "bd": "kv",
+      "capacidad": 4,
+      "recurso": "bus de pista"
+    }
+  ],
+  "pasos": [
+    {
+      "nombre": "bloquear la puerta",
+      "servicio": 1,
+      "accion": "reservar",
+      "compensa": "liberar"
+    },
+    {
+      "nombre": "bloquear el mesón",
+      "servicio": 2,
+      "accion": "reservar",
+      "compensa": "liberar"
+    },
+    {
+      "nombre": "bloquear el bus de pista",
+      "servicio": 0,
+      "accion": "reservar",
+      "compensa": "liberar"
+    },
+    {
+      "nombre": "confirmar la operación (pivote)",
+      "servicio": 1,
+      "accion": "emitir"
+    },
+    {
+      "nombre": "notificar a los pasajeros",
+      "servicio": 2,
+      "accion": "notificar",
+      "reintentable": true
+    }
+  ],
+  "timeout_paso": 2.0,
+  "reintentos_final": 4,
+  "espera_reintento": 0.3,
+  "reintentos_comp": 30,
+  "extra": "lamport",
+  "desfase": [
+    -0.6,
+    1.1,
+    0.4
+  ]
+}
