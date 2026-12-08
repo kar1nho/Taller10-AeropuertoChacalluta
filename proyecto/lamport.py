@@ -12,14 +12,25 @@ class RelojLamport:
     def tick(self):
         """Evento local o de envio: avanza el reloj en 1 y devuelve el nuevo valor."""
         # Dentro de self._m suma 1 a self._v y devuelve self._v.
-        raise NotImplementedError('TODO: completa esta funcion')
+        # aplicar candado
+        with self._m:
+            self._v += 1
+            return self._v
 
     def recibir(self, v):
         """Llego un mensaje con el reloj v del otro proceso: aplica la regla de recepcion y devuelve el valor."""
-        # Dentro de self._m: self._v = max(self._v, v) + 1 ; devuelve self._v.  (v puede venir como 0 si el otro no usa reloj.)
-        raise NotImplementedError('TODO: completa esta funcion')
+        # aplicar candado
+        with self._m:
+            if v > self._v:
+                v += 1
+                self._v = v
+                return v
+            else:
+                self._v += 1
+                return self._v    
 
     def valor(self):
         """Valor actual SIN avanzar el reloj."""
         # Devuelve self._v (con el candado).
-        raise NotImplementedError('TODO: completa esta funcion')
+        with self._m:
+            return self._v
