@@ -11,10 +11,11 @@ PUERTO = int(sys.argv[1]) if len(sys.argv) > 1 else CFG['puertos']['gateway']
 app = App('gateway:%d' % PUERTO)
 
 
+
 def clave_valida(solicitud):
     """True si la solicitud trae el encabezado X-Clave igual a CFG['clave']."""
-    # Los encabezados llegan en solicitud.encabezados con los nombres en minuscula: 'x-clave'.
-    raise NotImplementedError('TODO: completa esta funcion')
+    clave = solicitud.encabezados.get('x-clave')
+    return clave == CFG['clave']
 
 
 def cuerpo_valido(cuerpo):
