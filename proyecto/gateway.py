@@ -44,13 +44,29 @@ def cuerpo_valido(cuerpo):
 
     return True
 
+
 def reenviar(metodo, ruta, cuerpo=None):
     """Llama al orquestador y devuelve (codigo, cuerpo). Si el orquestador no responde: 502."""
-    # Usa llamar_servicio(URL_ORQUESTADOR + ruta, metodo, cuerpo). Si lanza ServicioNoDisponible
-    # responde error(502, 'orquestador_no_disponible', ...). Agrega a la respuesta (si es dict)
-    # el campo 'instancia' con PUERTO (asi se ve cual gateway atendio).
-    raise NotImplementedError('TODO: completa esta funcion')
 
+    try:
+        codigo, respuesta = llamar_servicio(
+            URL_ORQUESTADOR + ruta,
+            metodo,
+            cuerpo
+        )
+
+    except ServicioNoDisponible:
+        return error(
+            502,
+            'orquestador_no_disponible',
+            'El orquestador no responde'
+        )
+
+    if isinstance(respuesta, dict):
+        respuesta = dict(respuesta)
+        respuesta['instancia'] = PUERTO
+
+    return codigo, respuesta
 
 # ------------------------------------------------------------------ lo de abajo ya viene resuelto
 @app.get('/salud')
