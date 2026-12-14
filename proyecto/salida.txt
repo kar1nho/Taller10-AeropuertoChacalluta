@@ -1,0 +1,22 @@
+Verificacion de Aeropuerto Chacalluta: preparación de un vuelo  (2026-12-13 23:49:00)
+OK    01 todo responde /salud
+OK    02 el gateway rechaza sin clave (401)
+OK    03 el gateway valida el cuerpo (400)
+OK    04 camino feliz: COMPLETADA y un cupo consumido en cada servicio
+OK    05 idempotencia: reservar dos veces la misma operacion consume un solo cupo
+OK    06 idempotencia: liberar dos veces devuelve el cupo una sola vez
+OK    07 liberar antes de reservar: el reservar tardio se rechaza (409)
+OK    08 concurrencia: 12 solicitudes por 3 cupos -> exactamente 3 completan
+OK    09 sin interbloqueo: reservas cruzadas [x,y] y [y,x] terminan en menos de 5 s
+OK    10 RECHAZADA: sin cupo en el paso 0 no se toca nada mas
+OK    11 COMPENSADA: falla el paso 2 y se devuelven los cupos de los pasos 0 y 1
+OK    12 COMPENSADA: falla el pivote (emitir) y se devuelven todos los cupos
+OK    13 el ultimo paso se reintenta: notificar falla 2 veces y la saga igual COMPLETA
+OK    14 timeout: un servicio que no responde -> COMPENSADA y sin cupos colgados
+OK    15 WebSocket: estado inicial, eventos ordenados y reconexion sin huecos (?desde=N)
+OK    16 recuperacion: el orquestador muere a mitad de la saga y al reiniciar la termina
+OK    E1 Lamport: cada evento de la bitacora trae su reloj logico
+OK    E2 Lamport: los servicios responden con un reloj mayor al recibido
+OK    E3 Lamport: el reloj nunca retrocede
+OK    E4 Lamport: una solicitud con reloj alto sube el reloj del servicio
+RESULTADO: 20 de 20 verificaciones  (13 s)
