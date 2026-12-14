@@ -17,13 +17,32 @@ def clave_valida(solicitud):
     clave = solicitud.encabezados.get('x-clave')
     return clave == CFG['clave']
 
-
 def cuerpo_valido(cuerpo):
-    """True si el cuerpo es un dict con CAMPO_SOL (texto no vacio) y CAMPO_REC (lista de EXACTAMENTE 3
-    textos no vacios).  CAMPO_OP es opcional: si viene debe ser texto no vacio."""
-    # Revisa cada condicion; devuelve False si alguna falla.
-    raise NotImplementedError('TODO: completa esta funcion')
+    """True si el cuerpo contiene los campos requeridos y sus valores son válidos."""
 
+    if not isinstance(cuerpo, dict):
+        return False
+
+    solicitante = cuerpo.get(CAMPO_SOL)
+    recursos = cuerpo.get(CAMPO_REC)
+
+    if not isinstance(solicitante, str) or not solicitante.strip():
+        return False
+
+    if not isinstance(recursos, list) or len(recursos) != 3:
+        return False
+
+    for recurso in recursos:
+        if not isinstance(recurso, str) or not recurso.strip():
+            return False
+
+    if CAMPO_OP in cuerpo:
+        operacion = cuerpo[CAMPO_OP]
+
+        if not isinstance(operacion, str) or not operacion.strip():
+            return False
+
+    return True
 
 def reenviar(metodo, ruta, cuerpo=None):
     """Llama al orquestador y devuelve (codigo, cuerpo). Si el orquestador no responde: 502."""
